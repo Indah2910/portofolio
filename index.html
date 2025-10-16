@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indah Fitriyani - Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-blue: #2563eb;
+      --dark-blue: #1e40af;
+      --light-blue: #60a5fa;
+      --sky-blue: #0ea5e9;
+      --white: #ffffff;
+      --light-gray: #f8fafc;
+      --text-dark: #1e293b;
+      --text-light: #64748b;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light-gray);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* LOADING SCREEN */
+    .loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(135deg, var(--primary-blue), var(--sky-blue));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      animation: fadeOut 0.5s ease 2s forwards;
+    }
+
+    .loader-circle {
+      width: 80px;
+      height: 80px;
+      border: 5px solid rgba(255,255,255,0.3);
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1.2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(37, 99, 235, 0.1);
+      animation: slideDown 0.8s ease;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary-blue), var(--sky-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 600;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--primary-blue);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-blue);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 30px;
+      height: 3px;
+      background: var(--primary-blue);
+      transition: 0.3s;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8rem 8% 4rem;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.1), transparent);
+      top: -200px;
+      right: -200px;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.1), transparent);
+      bottom: -150px;
+      left: -150px;
+      animation: float 8s ease-in-out infinite reverse;
+    }
+
+    .hero-content {
+      flex: 1;
+      z-index: 2;
+      animation: fadeInLeft 1s ease;
+    }
+
+    .hero-content h3 {
+      color: var(--primary-blue);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+      background: linear-gradient(135deg, var(--dark-blue), var(--sky-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .btn {
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-blue), var(--sky-blue));
+      color: var(--white);
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--primary-blue);
+      border: 2px solid var(--primary-blue);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-blue);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+      animation: fadeInRight 1s ease;
+    }
+
+    .profile-container {
+      position: relative;
+      width: 400px;
+      height: 400px;
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 10px solid var(--white);
+      box-shadow: 0 20px 60px rgba(37, 99, 235, 0.3);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .profile-container::before,
+    .profile-container::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .profile-container::before {
+      top: -20px;
+      left: -20px;
+      right: -20px;
+      bottom: -20px;
+      border: 3px solid var(--light-blue);
+      opacity: 0.3;
+    }
+
+    .profile-container::after {
+      top: -40px;
+      left: -40px;
+      right: -40px;
+      bottom: -40px;
+      border: 3px solid var(--sky-blue);
+      opacity: 0.2;
+      animation-delay: 1s;
+    }
+
+    /* STATS SECTION */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      padding: 4rem 8%;
+      background: var(--white);
+      box-shadow: 0 -10px 40px rgba(0,0,0,0.05);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 2rem;
+      border-radius: 20px;
+      transition: all 0.3s;
+      animation: fadeInUp 1s ease both;
+    }
+
+    .stat-item:nth-child(1) { animation-delay: 0.1s; }
+    .stat-item:nth-child(2) { animation-delay: 0.2s; }
+    .stat-item:nth-child(3) { animation-delay: 0.3s; }
+    .stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+    .stat-item:hover {
+      background: linear-gradient(135deg, var(--primary-blue), var(--sky-blue));
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(37, 99, 235, 0.3);
+    }
+
+    .stat-item:hover .stat-number,
+    .stat-item:hover .stat-label {
+      color: var(--white);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      transition: color 0.3s;
+    }
+
+    .stat-label {
+      color: var(--text-light);
+      font-weight: 600;
+      margin-top: 0.5rem;
+      transition: color 0.3s;
+    }
+
+    /* ABOUT SECTION */
+    .about {
+      padding: 6rem 8%;
+      background: var(--light-gray);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 4rem;
+      animation: fadeInUp 1s ease;
+    }
+
+    .section-title h2 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--dark-blue);
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--sky-blue));
+      border-radius: 3px;
+    }
+
+    .section-title p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text {
+      animation: fadeInLeft 1s ease;
+    }
+
+    .about-text p {
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    .about-skills {
+      animation: fadeInRight 1s ease;
+    }
+
+    .skill-item {
+      margin-bottom: 2rem;
+    }
+
+    .skill-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-name {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .skill-percent {
+      font-weight: 600;
+      color: var(--primary-blue);
+    }
+
+    .skill-bar {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .skill-progress {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-blue), var(--sky-blue));
+      border-radius: 10px;
+      animation: fillBar 1.5s ease forwards;
+      transform-origin: left;
+    }
+
+    @keyframes fillBar {
+      from { width: 0; }
+    }
+
+    /* BIOGRAPHY SECTION */
+    .biography {
+      padding: 6rem 8%;
+      background: var(--white);
+    }
+
+    .biography-content {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .bio-card {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      transition: all 0.4s;
+      animation: fadeInUp 1s ease both;
+    }
+
+    .bio-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 60px rgba(37, 99, 235, 0.3);
+    }
+
+    .bio-icon {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .bio-card h3 {
+      font-size: 1.8rem;
+      color: var(--dark-blue);
+      margin-bottom: 1.5rem;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .bio-item {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: 15px;
+      margin-bottom: 1rem;
+    }
+
+    .bio-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .bio-item h4 {
+      color: var(--primary-blue);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .bio-date {
+      color: var(--sky-blue);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    .bio-item p {
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 0.5rem;
+    }
+
+    .bio-item p:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .skills-list li {
+      color: var(--text-light);
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #e2e8f0;
+      position: relative;
+      padding-left: 25px;
+    }
+
+    .skills-list li:last-child {
+      border-bottom: none;
+    }
+
+    .skills-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--primary-blue);
+      font-weight: bold;
+    }
+
+    /* SERVICES SECTION */
+    .services {
+      padding: 6rem 8%;
+      background: var(--light-gray);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 3rem 2rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: fadeInUp 1s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--primary-blue), var(--sky-blue));
+      transition: left 0.5s ease;
+      z-index: 0;
+    }
+
+    .service-card:hover::before {
+      left: 0;
+    }
+
+    .service-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 60px rgba(37, 99, 235, 0.3);
+    }
+
+    .service-card:hover .service-icon,
+    .service-card:hover h3,
+    .service-card:hover p {
+      color: var(--white);
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      transition: color 0.3s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      color: var(--dark-blue);
+      margin-bottom: 1rem;
+      transition: color 0.3s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-card p {
+      color: var(--text-light);
+      line-height: 1.7;
+      transition: color 0.3s;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* PROJECTS SECTION */
+    .projects {
+      padding: 6rem 8%;
+      background: var(--white);
+    }
+
+    .project-filters {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 3rem 0;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.8rem 2rem;
+      border: 2px solid var(--primary-blue);
+      background: var(--white);
+      color: var(--primary-blue);
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary-blue);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .project-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      transition: all 0.4s;
+      animation: fadeInUp 1s ease both;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 60px rgba(37, 99, 235, 0.3);
+    }
+
+    .project-image {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .project-card:hover .project-image {
+      transform: scale(1.1);
+    }
+
+    .project-info {
+      padding: 2rem;
+    }
+
+    .project-category {
+      color: var(--primary-blue);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-info h3 {
+      font-size: 1.5rem;
+      color: var(--dark-blue);
+      margin-bottom: 1rem;
+    }
+
+    .project-info p {
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-link {
+      color: var(--primary-blue);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.3s;
+    }
+
+    .project-link:hover {
+      gap: 1rem;
+    }
+
+    /* CONTACT SECTION */
+    .contact {
+      padding: 6rem 8%;
+      background: var(--light-gray);
+    }
+
+    .contact-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3rem;
+    }
+
+    .contact-info-box {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      padding: 3rem;
+      border-radius: 20px;
+      animation: fadeInLeft 1s ease;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: var(--white);
+      border-radius: 15px;
+      transition: all 0.3s;
+    }
+
+    .contact-item:hover {
+      transform: translateX(10px);
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.2);
+    }
+
+    .contact-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--sky-blue));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .contact-details h4 {
+      color: var(--dark-blue);
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+
+    .contact-details p,
+    .contact-details a {
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-details a:hover {
+      color: var(--primary-blue);
+    }
+
+    .contact-form {
+      animation: fadeInRight 1s ease;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark-blue);
+      color: var(--white);
+      padding: 4rem 8% 2rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-about h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-about p {
+      opacity: 0.8;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-icon {
+      width: 45px;
+      height: 45px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .social-icon:hover {
+      background: var(--sky-blue);
+      transform: translateY(-5px);
+    }
+
+    .footer-links h4 {
+      margin-bottom: 1.5rem;
+      font-size: 1.2rem;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+      padding-left: 5px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      opacity: 0.7;
+    }
+
+    /* SCROLL TO TOP */
+    .scroll-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--sky-blue));
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 999;
+      box-shadow: 0 5px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .scroll-top.active {
+      opacity: 1;
+    }
+
+    .scroll-top:hover {
+      transform: translateY(-5px);
+    }
+
+    /* ANIMATIONS */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.1); opacity: 0.5; }
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .hero-content h1 { font-size: 3rem; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .biography-content { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-content { grid-template-columns: 1fr; }
+      .footer-content { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOADING SCREEN -->
+  <div class="loader">
+    <div class="loader-circle"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Portofolio Indah</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="menu-toggle" id="menuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h3>👋 Hi, I'm</h3>
+      <h1>Indah Fitriyani</h1>
+      <p>Web Developer | UI/UX Enthusiast | Creative Problem Solver<br>Mahasiswa Teknik Informatika yang passionate dalam menciptakan website modern dan interaktif.</p>
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-primary">Hire Me</a>
+        <a href="#projects" class="btn btn-secondary">View Work</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="profile-container">
+        <img src="img/potoindh.jpeg" alt="Indah Fitriyani" class="profile-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section class="stats">
+    <div class="stat-item">
+      <div class="stat-number">15+</div>
+      <div class="stat-label">Projects Done</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">3+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">10+</div>
+      <div class="stat-label">Awards Won</div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about" id="about">
+    <div class="section-title">
+      <h2>About Me</h2>
+      <p>Get to know more about my background, skills, and passion</p>
+    </div>
+    <div class="about-content">
+      <div class="about-text">
+        <p>Halo! Saya <strong>Indah Fitriyani</strong>, mahasiswa semester 3 Program Studi Teknik Informatika di Universitas Harkat Negeri. Saya memiliki passion yang besar dalam pengembangan web dan UI/UX design.</p>
+        <p>Dengan pengalaman dalam HTML5, CSS3, JavaScript, dan berbagai framework modern, saya fokus pada pembuatan website yang tidak hanya cantik secara visual, tetapi juga user-friendly dan responsif di semua perangkat.</p>
+        <p>Saya percaya bahwa teknologi yang baik harus mudah diakses oleh semua orang, dan itulah yang saya coba wujudkan dalam setiap project yang saya kerjakan.</p>
+        <a href="#contact" class="btn btn-primary">Let's Work Together</a>
+      </div>
+      <div class="about-skills">
+        <div class="skill-item">
+          <div class="skill-info">
+            <span class="skill-name">HTML & CSS</span>
+            <span class="skill-percent">95%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 95%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info">
+            <span class="skill-name">JavaScript</span>
+            <span class="skill-percent">85%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 85%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info">
+            <span class="skill-name">UI/UX Design</span>
+            <span class="skill-percent">90%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 90%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info">
+            <span class="skill-name">Responsive Design</span>
+            <span class="skill-percent">92%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 92%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="services" id="services">
+    <div class="section-title">
+      <h2>My Services</h2>
+      <p>What I can do for you and your business</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <h3>Web Development</h3>
+        <p>Membangun website modern, responsif, dan user-friendly menggunakan teknologi terkini seperti HTML5, CSS3, dan JavaScript.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>UI/UX Design</h3>
+        <p>Merancang interface yang menarik dan pengalaman pengguna yang optimal untuk meningkatkan engagement website Anda.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Responsive Design</h3>
+        <p>Membuat website yang tampil sempurna di semua perangkat, dari desktop hingga smartphone dengan performa optimal.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Performance Optimization</h3>
+        <p>Mengoptimalkan kecepatan loading website untuk meningkatkan SEO dan pengalaman pengguna yang lebih baik.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Website Maintenance</h3>
+        <p>Menyediakan layanan maintenance dan update rutin untuk memastikan website Anda selalu berjalan optimal.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚀</div>
+        <h3>SEO Optimization</h3>
+        <p>Mengoptimalkan website untuk mesin pencari agar lebih mudah ditemukan dan meningkatkan traffic organik.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section class="projects" id="projects">
+    <div class="section-title">
+      <h2>My Projects</h2>
+      <p>Check out some of my recent work and achievements</p>
+    </div>
+    <div class="project-filters">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Web Design</button>
+      <button class="filter-btn">Development</button>
+      <button class="filter-btn">UI/UX</button>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop" alt="Project 1" class="project-image">
+        <div class="project-info">
+          <div class="project-category">Web Development</div>
+          <h3>E-Commerce Platform</h3>
+          <p>Platform e-commerce modern dengan fitur cart, payment gateway, dan admin dashboard yang komprehensif.</p>
+          <a href="https://indah2910.github.io/Tugas-Tampilan-Detail-Blog/" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=500&h=300&fit=crop" alt="Project 2" class="project-image">
+        <div class="project-info">
+          <div class="project-category">UI/UX Design</div>
+          <h3>Travel Booking App</h3>
+          <p>Aplikasi booking travel dengan interface yang intuitif dan pengalaman pengguna yang seamless.</p>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500&h=300&fit=crop" alt="Project 3" class="project-image">
+        <div class="project-info">
+          <div class="project-category">Web Design</div>
+          <h3>Corporate Website</h3>
+          <p>Website corporate profesional dengan design modern dan animasi yang smooth untuk company profile.</p>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=500&h=300&fit=crop" alt="Project 4" class="project-image">
+        <div class="project-info">
+          <div class="project-category">Development</div>
+          <h3>Portfolio Dashboard</h3>
+          <p>Dashboard interaktif untuk menampilkan portfolio dengan visualisasi data yang menarik.</p>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?w=500&h=300&fit=crop" alt="Project 5" class="project-image">
+        <div class="project-info">
+          <div class="project-category">UI/UX</div>
+          <h3>Food Delivery App</h3>
+          <p>Design aplikasi food delivery dengan flow yang user-friendly dan visual yang appetite-boosting.</p>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=500&h=300&fit=crop" alt="Project 6" class="project-image">
+        <div class="project-info">
+          <div class="project-category">Web Development</div>
+          <h3>Learning Management System</h3>
+          <p>Platform LMS lengkap dengan fitur course management, quiz, dan progress tracking.</p>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact" id="contact">
+    <div class="section-title">
+      <h2>Get In Touch</h2>
+      <p>Let's discuss your project and bring your ideas to life</p>
+    </div>
+    <div class="contact-content">
+      <div class="contact-info-box">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-details">
+            <h4>Email</h4>
+            <a href="mailto:indhftryni23@gmail.com">indhftryni23@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-details">
+            <h4>Phone</h4>
+            <a href="https://wa.me/6289604072496" target="_blank">+62 896-0407-2496</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-details">
+            <h4>Location</h4>
+            <a href="https://www.google.com/maps/place/Jl.+Jawa,+Kec.+Slawi,+Kabupaten+Tegal,+Jawa+Tengah" target="_blank">Kudaile, Slawi, Kab.Tegal</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💼</div>
+          <div class="contact-details">
+            <h4>LinkedIn</h4>
+            <a href="https://www.linkedin.com/in/indah-fitriyani-72b774389/" target="_blank">LinkedIn Profile</a>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label>Your Email</label>
+          <input type="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="Enter subject" required>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Write your message here..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; border: none; font-size: 1.1rem;">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-about">
+        <h3>Portofolio Indah</h3>
+        <p>Passionate web developer dedicated to creating beautiful and functional websites that help businesses grow online.</p>
+        <div class="social-links">
+          <a href="#" class="social-icon">📘</a>
+          <a href="#" class="social-icon">🐦</a>
+          <a href="#" class="social-icon">📷</a>
+          <a href="#" class="social-icon">💼</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Web Development</a></li>
+          <li><a href="#">UI/UX Design</a></li>
+          <li><a href="#">Responsive Design</a></li>
+          <li><a href="#">SEO Optimization</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:indhftryni23@gmail.com">Email Me</a></li>
+          <li><a href="https://wa.me/6289604072496" target="_blank">Call Me</a></li>
+          <li><a href="https://www.linkedin.com/in/indah-fitriyani-72b774389/">LinkedIn</a></li>
+          <li><a href="https://github.com/Indah2910">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Indah Fitriyani. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- SCROLL TO TOP -->
+  <div class="scroll-top" id="scrollTop">↑</div>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close menu when clicking a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Scroll to Top Button
+    const scrollTop = document.getElementById('scrollTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        scrollTop.classList.add('active');
+      } else {
+        scrollTop.classList.remove('active');
+      }
+    });
+
+    scrollTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Project Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Form Submission
+    document.querySelector('.contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Terima kasih! Pesan Anda telah terkirim. Saya akan segera menghubungi Anda.');
+      e.target.reset();
+    });
+
+    // Smooth Scroll for Navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
